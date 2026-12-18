@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulsePlan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>PulsePlan</h1>
+        <p class="muted">Study planner that checks if you're overloading yourself</p>
+      </div>
+      <div class="actions">
+        <button id="demoBtn" type="button">Load Demo</button>
+        <button id="darkBtn" type="button">Dark Mode</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Check-In</h2>
+
+        <label for="energySlider">Energy today: <span id="energyText">70%</span></label>
+        <input id="energySlider" type="range" min="10" max="100" value="70">
+
+        <label for="hoursInput">Planned study hours</label>
+        <input id="hoursInput" type="number" min="0" max="16" step="0.5" value="4">
+        <p id="capHint" class="muted small">Safe cap at 70% energy: ~5.3h · Active tasks: 0.0h</p>
+
+        <button id="checkBtn" type="button" class="primary full">Update Check</button>
+
+        <div id="statusBox" class="status ok"></div>
+        <button id="balanceBtn" type="button" class="warn full hidden">Auto-balance low priority tasks</button>
+
+        <hr>
+
+        <h2>Tasks</h2>
+        <form id="taskForm" class="task-form">
+          <input id="titleInput" type="text" placeholder="Task name (e.g. OS lab notes)" required>
+          <div class="row">
+            <select id="loadSelect">
+              <option value="low">Low load</option>
+              <option value="medium" selected>Medium load</option>
+              <option value="high">High load</option>
+            </select>
+            <select id="prioritySelect">
+              <option value="low">Low priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="high">High priority</option>
+            </select>
+          </div>
+          <div class="row">
+            <input id="hrsInput" type="number" min="0.5" max="8" step="0.5" value="1" required>
+            <button type="submit" class="primary">Add</button>
+          </div>
+        </form>
+
+        <ul id="taskList" class="tasks"></ul>
+      </section>
+
+      <section class="side">
+        <div class="panel">
+          <h2>Pomodoro</h2>
+          <div id="clock" class="clock">25:00</div>
+          <div class="row">
+            <button id="startBtn" type="button" class="primary">Start</button>
+            <button id="pauseBtn" type="button">Pause</button>
+            <button id="resetBtn" type="button">Reset</button>
+          </div>
+          <div class="row modes">
+            <button id="focusMode" type="button" class="active">25m Focus</button>
+            <button id="breakMode" type="button">5m Break</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>60s Reset</h2>
+          <p id="resetMsg" class="muted">Quick breathing timer between heavy blocks.</p>
+          <div class="bar-bg">
+            <div id="resetBar" class="bar-fill"></div>
+          </div>
+          <div class="row">
+            <button id="resetStartBtn" type="button" class="primary">Start 60s</button>
+            <span id="resetLeft" class="pill">60s</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>7-Day Trend</h2>
+          <canvas id="chart" width="420" height="190"></canvas>
+          <p class="muted small">Green = energy, Indigo = load</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
